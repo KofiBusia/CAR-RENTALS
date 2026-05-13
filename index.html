@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gh Rentals — Drive Ghana in Style</title>
+  <meta name="description" content="Ghana's finest car rental service. Self-drive and chauffeured vehicles from GHS 800/day. Toyota, Hyundai, Honda, Ford and more.">
+  <meta name="theme-color" content="#0F172A">
+  <meta property="og:title" content="Gh Rentals — Premium Car Rental in Ghana">
+  <meta property="og:description" content="Self-drive and chauffeured vehicles from GHS 800/day. Book online, pay via Mobile Money.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════
+     NAVBAR
+     ═══════════════════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-container">
+    <a href="#" class="nav-logo">
+      <span class="logo-icon">🚗</span>
+      <span class="logo-text">Gh<span class="logo-accent">Rentals</span></span>
+    </a>
+
+    <div class="nav-links" id="nav-links">
+      <a href="#fleet" onclick="document.getElementById('nav-links').classList.remove('mobile-open')">Our Fleet</a>
+      <a href="#how-it-works" onclick="document.getElementById('nav-links').classList.remove('mobile-open')">How It Works</a>
+      <a href="#addons" onclick="document.getElementById('nav-links').classList.remove('mobile-open')">Add-ons</a>
+      <a href="#faq" onclick="document.getElementById('nav-links').classList.remove('mobile-open')">FAQ</a>
+      <a href="#contact" onclick="document.getElementById('nav-links').classList.remove('mobile-open')">Contact</a>
+    </div>
+
+    <div class="nav-actions">
+      <div class="currency-switcher" id="currency-switcher">
+        <button class="currency-btn" id="currency-btn">
+          <span id="current-currency-flag">🇬🇭</span>
+          <span id="current-currency-code">GHS</span>
+          <svg class="chevron" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+          </svg>
+        </button>
+        <div class="currency-dropdown" id="currency-dropdown">
+          <button class="currency-option active" data-currency="GHS" data-flag="🇬🇭">🇬🇭 GHS — Ghana Cedi</button>
+          <button class="currency-option" data-currency="USD" data-flag="🇺🇸">🇺🇸 USD — US Dollar</button>
+          <button class="currency-option" data-currency="GBP" data-flag="🇬🇧">🇬🇧 GBP — British Pound</button>
+          <button class="currency-option" data-currency="EUR" data-flag="🇪🇺">🇪🇺 EUR — Euro</button>
+          <button class="currency-option" data-currency="NGN" data-flag="🇳🇬">🇳🇬 NGN — Nigerian Naira</button>
+        </div>
+      </div>
+      <button class="btn-nav-book" onclick="document.getElementById('fleet').scrollIntoView({behavior:'smooth'})">Book a Car</button>
+      <button class="nav-hamburger" id="nav-hamburger" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════
+     HERO
+     ═══════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🇬🇭 Ghana's Premium Car Rental Service</div>
+    <h1 class="hero-title">Drive Ghana<br><span class="hero-accent">In Style.</span></h1>
+    <p class="hero-subtitle">
+      Self-drive or chauffeured — your journey, your way.<br>
+      From <strong style="color:var(--gold)">GHS 800/day</strong>. No hidden fees. Fully insured.
+    </p>
+
+    <div class="search-card">
+      <div class="search-row">
+        <div class="search-field">
+          <label>Pickup Date</label>
+          <input type="date" id="search-pickup">
+        </div>
+        <div class="search-field">
+          <label>Return Date</label>
+          <input type="date" id="search-return">
+        </div>
+        <div class="search-field">
+          <label>Vehicle Type</label>
+          <select id="search-type">
+            <option value="all">All Vehicles</option>
+            <option value="sedan">Sedans</option>
+            <option value="suv">SUVs</option>
+          </select>
+        </div>
+        <button class="btn-search" onclick="searchCars()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          Search
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-trust">
+      <span>✓ Free cancellation 24h before pickup</span>
+      <span>✓ All vehicles fully insured</span>
+      <span>✓ 24/7 roadside assistance</span>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint">
+    <span>Scroll to explore</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STATS BAR
+     ═══════════════════════════════════════════════════ -->
+<div class="stats-bar">
+  <div class="stat">
+    <span class="stat-num">6+</span>
+    <span class="stat-label">Premium Vehicles</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">500+</span>
+    <span class="stat-label">Happy Customers</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">16</span>
+    <span class="stat-label">Regions Covered</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">24/7</span>
+    <span class="stat-label">Customer Support</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     FLEET
+     ═══════════════════════════════════════════════════ -->
+<section id="fleet">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-tag">Our Fleet</span>
+      <h2>Choose Your Perfect Ride</h2>
+      <p>Every vehicle is regularly serviced, fully insured, and ready for Ghana's roads — city or regional.</p>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="filter-btn active" data-filter="all">All Vehicles</button>
+      <button class="filter-btn" data-filter="sedan">Sedans</button>
+      <button class="filter-btn" data-filter="suv">SUVs</button>
+    </div>
+
+    <div class="cars-grid" id="cars-grid">
+      <!-- Rendered by app.js -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     HOW IT WORKS
+     ═══════════════════════════════════════════════════ -->
+<section id="how-it-works">
+  <div class="section-container">
+    <div class="section-header light reveal">
+      <span class="section-tag">Simple Process</span>
+      <h2>Book in 3 Easy Steps</h2>
+      <p>Getting behind the wheel of a premium vehicle has never been easier.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <div class="step-number">01</div>
+        <div class="step-icon">🔍</div>
+        <h3>Browse & Select</h3>
+        <p>Browse our premium fleet, compare prices, and check availability for your travel dates.</p>
+      </div>
+      <div class="step-card reveal" style="transition-delay:.1s">
+        <div class="step-number">02</div>
+        <div class="step-icon">📅</div>
+        <h3>Book & Pay</h3>
+        <p>Choose your rental type, add optional extras, and pay securely via Mobile Money or card.</p>
+      </div>
+      <div class="step-card reveal" style="transition-delay:.2s">
+        <div class="step-number">03</div>
+        <div class="step-icon">🚗</div>
+        <h3>Drive & Enjoy</h3>
+        <p>Pick up your vehicle at the agreed location and enjoy total freedom on Ghana's roads.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     ADD-ONS
+     ═══════════════════════════════════════════════════ -->
+<section id="addons">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-tag">Travel Extras</span>
+      <h2>Enhance Your Journey</h2>
+      <p>Premium add-ons to make your rental experience even more comfortable and convenient.</p>
+    </div>
+    <div class="addons-grid" id="addons-grid">
+      <!-- Rendered by app.js -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     WHY CHOOSE US
+     ═══════════════════════════════════════════════════ -->
+<section id="why-us" style="background:var(--surface)">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-tag">Why Gh Rentals</span>
+      <h2>The Ghana Standard</h2>
+      <p>We set the standard for professional car rental in Ghana.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">🛡️</div>
+        <h3>Fully Insured</h3>
+        <p>Every vehicle comes with comprehensive insurance coverage. Drive with complete peace of mind on any Ghana road.</p>
+      </div>
+      <div class="feature-card reveal" style="transition-delay:.07s">
+        <div class="feature-icon">📍</div>
+        <h3>Ghana-Wide Coverage</h3>
+        <p>From Accra to Kumasi, Cape Coast to Tamale — we cover all 16 regions of Ghana with regional travel add-ons.</p>
+      </div>
+      <div class="feature-card reveal" style="transition-delay:.14s">
+        <div class="feature-icon">⚡</div>
+        <h3>Instant Confirmation</h3>
+        <p>Book online and receive immediate confirmation to your phone and email. No waiting, no back-and-forth.</p>
+      </div>
+      <div class="feature-card reveal" style="transition-delay:.21s">
+        <div class="feature-icon">🔧</div>
+        <h3>24/7 Roadside Support</h3>
+        <p>Our support team is available around the clock. Roadside assistance and replacement vehicles always on standby.</p>
+      </div>
+      <div class="feature-card reveal" style="transition-delay:.28s">
+        <div class="feature-icon">💎</div>
+        <h3>Premium Condition</h3>
+        <p>All vehicles are 2022–2023 models, regularly serviced by certified mechanics, and professionally detailed before each rental.</p>
+      </div>
+      <div class="feature-card reveal" style="transition-delay:.35s">
+        <div class="feature-icon">💳</div>
+        <h3>Flexible Payment</h3>
+        <p>Pay via MTN MoMo, Vodafone Cash, AirtelTigo Money, or bank card. Multiple currencies displayed for your convenience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     FAQ
+     ═══════════════════════════════════════════════════ -->
+<section id="faq">
+  <div class="section-container narrow">
+    <div class="section-header reveal">
+      <span class="section-tag">FAQ</span>
+      <h2>Frequently Asked Questions</h2>
+      <p>Everything you need to know before you drive.</p>
+    </div>
+    <div class="faq-list" id="faq-list">
+      <!-- Rendered by app.js -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     CTA
+     ═══════════════════════════════════════════════════ -->
+<section id="cta">
+  <div class="cta-content">
+    <h2>Ready to Hit the Road?</h2>
+    <p>Join hundreds of Ghanaians who trust Gh Rentals for every journey — business, family, or adventure.</p>
+    <div class="cta-buttons">
+      <button class="btn-cta-primary" onclick="document.getElementById('fleet').scrollIntoView({behavior:'smooth'})">
+        Browse Our Fleet
+      </button>
+      <a href="tel:+233000000000" class="btn-cta-secondary">📞 Call Us Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════════ -->
+<footer id="contact">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <div class="footer-logo">🚗 Gh<span class="logo-accent">Rentals</span></div>
+      <p>Ghana's premium car rental service. Professional, reliable, and affordable vehicles for every journey.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">📘 Facebook</a>
+        <a href="#" class="social-link">📸 Instagram</a>
+        <a href="#" class="social-link">💬 WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a href="#fleet">Our Fleet</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#addons">Travel Add-ons</a>
+      <a href="#faq">FAQ</a>
+      <a href="admin.html">Admin Panel</a>
+    </div>
+
+    <div class="footer-links">
+      <h4>Legal</h4>
+      <a href="#" onclick="event.preventDefault(); showTC('chauffeur')">Chauffeured T&amp;C</a>
+      <a href="#" onclick="event.preventDefault(); showTC('self')">Self-Drive T&amp;C</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+
+    <div class="footer-contact">
+      <h4>Contact Us</h4>
+      <p>📞 +233 XX XXX XXXX</p>
+      <p>✉️ info@ghrentals.com</p>
+      <p>📍 Accra, Ghana</p>
+      <p>⏰ Mon – Sun: 6AM – 10PM</p>
+      <p style="margin-top:12px;font-size:12px;opacity:.6">All payments secured by</p>
+      <p style="font-weight:700;color:rgba(255,255,255,.8)">Paystack</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2024 Gh Rentals. All rights reserved. | Powered by Paystack &amp; built for Ghana.</p>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════════
+     MODAL: CAR DETAIL
+     ═══════════════════════════════════════════════════ -->
+<div id="modal-car" class="modal-overlay" onclick="if(event.target===this)closeModal('modal-car')">
+  <div class="modal-box modal-car-box">
+    <button class="modal-close" onclick="closeModal('modal-car')">✕</button>
+    <div id="modal-car-content"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     MODAL: BOOKING WIZARD
+     ═══════════════════════════════════════════════════ -->
+<div id="modal-booking" class="modal-overlay" onclick="if(event.target===this)closeModal('modal-booking')">
+  <div class="modal-box modal-booking-box">
+    <button class="modal-close" onclick="closeModal('modal-booking')">✕</button>
+
+    <!-- Progress -->
+    <div class="booking-progress">
+      <div class="progress-step active" id="prog-1">
+        <div class="prog-dot">1</div>
+        <span>Dates</span>
+      </div>
+      <div class="progress-line" id="pline-1"></div>
+      <div class="progress-step" id="prog-2">
+        <div class="prog-dot">2</div>
+        <span>Options</span>
+      </div>
+      <div class="progress-line" id="pline-2"></div>
+      <div class="progress-step" id="prog-3">
+        <div class="prog-dot">3</div>
+        <span>Payment</span>
+      </div>
+    </div>
+
+    <!-- STEP 1: Dates & Rental Type -->
+    <div class="booking-step" id="step-1" style="display:block">
+      <h3 class="step-title">Select Your Dates</h3>
+      <div id="booking-car-summary" class="booking-car-summary"></div>
+
+      <div class="form-row">
+        <div class="form-group" style="margin-bottom:0">
+          <label>Pickup Date *</label>
+          <input type="date" id="bk-pickup">
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label>Return Date *</label>
+          <input type="date" id="bk-return">
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top:16px">
+        <label>Rental Type *</label>
+        <div class="rental-type-options">
+          <label class="radio-card">
+            <input type="radio" name="rental-type" value="self" checked>
+            <div class="radio-card-content">
+              <span class="radio-icon">🔑</span>
+              <span class="radio-title">Self-Drive</span>
+              <span class="radio-desc">You're in the driver's seat</span>
+              <span class="radio-price" id="self-price">₵0/day</span>
+            </div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="rental-type" value="chauffeur">
+            <div class="radio-card-content">
+              <span class="radio-icon">🎩</span>
+              <span class="radio-title">Chauffeured</span>
+              <span class="radio-desc">Sit back and relax</span>
+              <span class="radio-price" id="chauffeur-price">₵0/day</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Pickup Location *</label>
+        <select id="bk-location">
+          <option value="accra-airport">✈️ Kotoka International Airport, Accra</option>
+          <option value="accra-east">🏘️ East Legon / Airport Residential, Accra</option>
+          <option value="accra-osu">🌊 Osu / Cantonments, Accra</option>
+          <option value="accra-tema">🏭 Tema, Greater Accra</option>
+          <option value="kumasi">🌿 Kumasi (delivery fee applies)</option>
+          <option value="cape-coast">🏰 Cape Coast (delivery fee applies)</option>
+          <option value="takoradi">⚓ Takoradi (delivery fee applies)</option>
+          <option value="other">📍 Other — Contact us</option>
+        </select>
+      </div>
+
+      <div class="step-price-preview" id="step1-price"></div>
+      <button class="btn-step-next" onclick="goToStep(2)">Continue to Options →</button>
+    </div>
+
+    <!-- STEP 2: Add-ons -->
+    <div class="booking-step hidden" id="step-2" style="display:none">
+      <h3 class="step-title">Enhance Your Trip</h3>
+      <p class="step-subtitle">Optional add-ons — select any that suit your journey.</p>
+      <div class="addons-check-list" id="addons-check-list"></div>
+      <div class="step-price-preview" id="step2-price"></div>
+      <div class="step-nav">
+        <button class="btn-step-back" onclick="goToStep(1)">← Back</button>
+        <button class="btn-step-next" onclick="goToStep(3)">Continue to Payment →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Details & Payment -->
+    <div class="booking-step hidden" id="step-3" style="display:none">
+      <h3 class="step-title">Your Details & Payment</h3>
+
+      <div class="form-row">
+        <div class="form-group" style="margin-bottom:0">
+          <label>Full Name *</label>
+          <input type="text" id="bk-name" placeholder="Kofi Mensah">
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label>Phone Number *</label>
+          <input type="tel" id="bk-phone" placeholder="+233 XX XXX XXXX">
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top:16px">
+        <label>Email Address *</label>
+        <input type="email" id="bk-email" placeholder="kofi@example.com">
+      </div>
+
+      <div class="form-group">
+        <label>Ghana Card / Passport Number</label>
+        <input type="text" id="bk-id" placeholder="GHA-XXXXXXXXX-X (required for self-drive)">
+      </div>
+
+      <div class="booking-summary" id="booking-summary"></div>
+
+      <label class="tc-check">
+        <input type="checkbox" id="tc-agree">
+        <span>I have read and agree to the
+          <a href="#" onclick="event.preventDefault(); showTC('self')">Self-Drive T&amp;C</a> /
+          <a href="#" onclick="event.preventDefault(); showTC('chauffeur')">Chauffeured T&amp;C</a>
+        </span>
+      </label>
+
+      <div id="pay-message"></div>
+
+      <div class="step-nav">
+        <button class="btn-step-back" onclick="goToStep(2)">← Back</button>
+        <button class="btn-pay-now" id="btn-pay" onclick="initiatePayment()">
+          <span>Pay Securely</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="4" width="22" height="16" rx="2"/>
+            <line x1="1" y1="10" x2="23" y2="10"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     MODAL: TERMS & CONDITIONS
+     ═══════════════════════════════════════════════════ -->
+<div id="modal-tc" class="modal-overlay" onclick="if(event.target===this)closeModal('modal-tc')">
+  <div class="modal-box modal-tc-box">
+    <button class="modal-close" onclick="closeModal('modal-tc')">✕</button>
+    <div id="modal-tc-content"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     MODAL: SUCCESS
+     ═══════════════════════════════════════════════════ -->
+<div id="modal-success" class="modal-overlay">
+  <div class="modal-box modal-success-box">
+    <div class="success-animation">
+      <div class="success-circle">✓</div>
+    </div>
+    <h2>Booking Confirmed! 🎉</h2>
+    <p id="success-message">Your booking has been received. We'll contact you shortly.</p>
+    <div id="success-ref" class="success-ref"></div>
+    <button class="btn-success-close" onclick="closeAllModals()">Done</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

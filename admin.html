@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gh Rentals — Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0F172A; --navy2: #1E293B; --gold: #D4AF37; --green: #006B3F;
+      --white: #FFFFFF; --surface: #F8FAFC; --border: #E2E8F0;
+      --text: #1E293B; --text2: #475569; --text3: #94A3B8;
+      --red: #EF4444; --red2: #FEE2E2;
+      --r: 12px; --transition: 0.2s ease;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #F1F5F9; color: var(--text); min-height: 100vh; }
+    h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
+    button { cursor: pointer; font-family: inherit; }
+    input, select, textarea { font-family: inherit; }
+
+    /* Login */
+    #login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3560 100%);
+    }
+    .login-card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.3);
+      text-align: center;
+    }
+    .login-logo { font-size: 36px; margin-bottom: 8px; }
+    .login-title { font-size: 22px; color: var(--navy); margin-bottom: 6px; }
+    .login-sub { font-size: 13px; color: var(--text2); margin-bottom: 28px; }
+    .login-field { text-align: left; margin-bottom: 16px; }
+    .login-field label { display: block; font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .5px; }
+    .login-field input {
+      width: 100%; border: 1.5px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; font-size: 14px; transition: border-color var(--transition);
+    }
+    .login-field input:focus { outline: none; border-color: var(--navy); }
+    .btn-login {
+      width: 100%; padding: 14px; background: var(--navy); color: white;
+      border: none; border-radius: 10px; font-weight: 800; font-size: 15px;
+      transition: background var(--transition); margin-top: 4px;
+    }
+    .btn-login:hover { background: #1E3A5F; }
+    .login-error { color: var(--red); font-size: 13px; margin-top: 12px; display: none; font-weight: 600; }
+
+    /* Admin Layout */
+    #admin-screen { display: none; }
+    .admin-header {
+      background: var(--navy);
+      color: white;
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 16px rgba(0,0,0,.3);
+    }
+    .admin-logo { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 18px; }
+    .admin-logo span { color: var(--gold); }
+    .admin-tabs { display: flex; gap: 4px; }
+    .admin-tab {
+      padding: 8px 18px;
+      border-radius: 8px;
+      background: transparent;
+      border: none;
+      color: rgba(255,255,255,.65);
+      font-weight: 700;
+      font-size: 13px;
+      transition: all var(--transition);
+    }
+    .admin-tab:hover { background: rgba(255,255,255,.1); color: white; }
+    .admin-tab.active { background: rgba(255,255,255,.12); color: white; }
+    .btn-logout {
+      padding: 8px 16px;
+      background: rgba(239,68,68,.15);
+      border: 1px solid rgba(239,68,68,.3);
+      color: #FCA5A5;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all var(--transition);
+    }
+    .btn-logout:hover { background: var(--red); color: white; }
+
+    .admin-body { padding: 28px 32px; max-width: 1200px; margin: 0 auto; }
+    .admin-panel { display: none; }
+    .admin-panel.active { display: block; }
+
+    /* Stats Row */
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+    .stat-card {
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: var(--r);
+      padding: 20px;
+    }
+    .stat-card .label { font-size: 12px; font-weight: 700; color: var(--text2); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
+    .stat-card .value { font-family: 'Montserrat', sans-serif; font-size: 28px; font-weight: 900; color: var(--navy); }
+    .stat-card .sub { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+    /* Cars Grid */
+    .admin-cars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .admin-car-card {
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+    }
+    .admin-car-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      background: #e8eef4;
+    }
+    .admin-car-img-placeholder {
+      width: 100%;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      background: linear-gradient(135deg,#e8eef4,#d0dce8);
+    }
+    .admin-car-body { padding: 16px; }
+    .admin-car-name { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .admin-car-price { font-size: 13px; color: var(--text2); margin-bottom: 12px; }
+    .admin-car-actions { display: flex; gap: 8px; }
+    .btn-edit {
+      flex: 1; padding: 8px; background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--navy);
+      transition: all var(--transition);
+    }
+    .btn-edit:hover { background: var(--navy); color: white; }
+    .btn-upload-img {
+      flex: 1; padding: 8px; background: linear-gradient(135deg, var(--gold), #F0C847);
+      border: none; border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--navy);
+      transition: all var(--transition);
+    }
+    .btn-upload-img:hover { opacity: .85; }
+
+    /* Bookings Table */
+    .bookings-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .bookings-header h3 { font-size: 18px; color: var(--navy); }
+    .btn-clear-bookings {
+      padding: 8px 16px; background: var(--red2); border: 1px solid var(--red);
+      color: var(--red); border-radius: 8px; font-size: 12px; font-weight: 700;
+      transition: all var(--transition);
+    }
+    .btn-clear-bookings:hover { background: var(--red); color: white; }
+    .bookings-table-wrap { background: white; border: 1.5px solid var(--border); border-radius: var(--r); overflow: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 700px; }
+    th { background: var(--surface); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: var(--text2); padding: 12px 16px; text-align: left; }
+    td { padding: 12px 16px; font-size: 13px; border-top: 1px solid var(--border); vertical-align: top; }
+    tr:hover td { background: #FAFAFA; }
+    .status-badge { padding: 3px 10px; border-radius: 100px; font-size: 11px; font-weight: 800; }
+    .status-confirmed { background: #D1FAE5; color: #065F46; }
+    .status-cancelled { background: var(--red2); color: #991B1B; }
+
+    /* Edit Modal */
+    .edit-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.6);
+      z-index: 9000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .edit-overlay.open { display: flex; }
+    .edit-box {
+      background: white;
+      border-radius: 20px;
+      padding: 28px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .edit-box h3 { font-size: 18px; color: var(--navy); margin-bottom: 20px; }
+    .edit-field { margin-bottom: 14px; }
+    .edit-field label { display: block; font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .5px; }
+    .edit-field input, .edit-field textarea {
+      width: 100%; border: 1.5px solid var(--border); border-radius: 8px;
+      padding: 10px 12px; font-size: 13px; transition: border-color var(--transition);
+    }
+    .edit-field input:focus, .edit-field textarea:focus { outline: none; border-color: var(--navy); }
+    .edit-field textarea { min-height: 80px; resize: vertical; }
+    .edit-actions { display: flex; gap: 10px; margin-top: 20px; }
+    .btn-save {
+      flex: 1; padding: 12px; background: var(--navy); color: white;
+      border: none; border-radius: 10px; font-weight: 800; font-size: 14px;
+      transition: background var(--transition);
+    }
+    .btn-save:hover { background: #1E3A5F; }
+    .btn-cancel-edit {
+      padding: 12px 20px; background: var(--surface); border: 1.5px solid var(--border);
+      color: var(--text); border-radius: 10px; font-weight: 700; font-size: 14px;
+      transition: all var(--transition);
+    }
+    .btn-cancel-edit:hover { background: #e2e8f0; }
+
+    /* Image Upload */
+    .img-upload-area {
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .img-upload-area:hover { border-color: var(--navy); background: var(--surface); }
+    .img-upload-area input[type=file] { display: none; }
+    .img-preview { width: 100%; max-height: 160px; object-fit: cover; border-radius: 8px; margin-top: 10px; }
+
+    /* Settings */
+    .settings-card { background: white; border: 1.5px solid var(--border); border-radius: var(--r); padding: 24px; margin-bottom: 20px; }
+    .settings-card h3 { font-size: 16px; color: var(--navy); margin-bottom: 16px; }
+    .rate-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    .rate-field label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--text2); margin-bottom: 6px; }
+    .rate-field input { width: 100%; border: 1.5px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+    .btn-save-rates {
+      padding: 11px 24px; background: var(--green); color: white;
+      border: none; border-radius: 10px; font-weight: 800; font-size: 14px;
+      transition: background var(--transition);
+    }
+    .btn-save-rates:hover { background: #005530; }
+    .save-success { color: var(--green); font-size: 13px; font-weight: 700; margin-left: 12px; display: none; }
+
+    @media (max-width: 768px) {
+      .admin-body { padding: 16px; }
+      .admin-cars-grid { grid-template-columns: 1fr 1fr; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .admin-tabs { display: none; }
+      .rate-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .admin-cars-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">🚗</div>
+    <div class="login-title">Gh Rentals Admin</div>
+    <div class="login-sub">Enter your admin password to continue</div>
+    <div class="login-field">
+      <label>Password</label>
+      <input type="password" id="login-pw" placeholder="Enter admin password"
+        onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <button class="btn-login" onclick="doLogin()">Sign In</button>
+    <div class="login-error" id="login-error">Incorrect password. Please try again.</div>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="admin-screen">
+  <div class="admin-header">
+    <div class="admin-logo">🚗 Gh<span>Rentals</span> Admin</div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchPanel('dashboard')">Dashboard</button>
+      <button class="admin-tab" onclick="switchPanel('cars')">Manage Cars</button>
+      <button class="admin-tab" onclick="switchPanel('bookings')">Bookings</button>
+      <button class="admin-tab" onclick="switchPanel('settings')">Settings</button>
+    </div>
+    <button class="btn-logout" onclick="doLogout()">Sign Out</button>
+  </div>
+
+  <div class="admin-body">
+
+    <!-- DASHBOARD -->
+    <div class="admin-panel active" id="panel-dashboard">
+      <h2 style="font-size:22px;color:var(--navy);margin-bottom:20px">Dashboard</h2>
+      <div class="stats-row" id="dash-stats"></div>
+      <h3 style="font-size:16px;color:var(--navy);margin-bottom:14px">Recent Bookings</h3>
+      <div class="bookings-table-wrap" id="recent-bookings-table"></div>
+    </div>
+
+    <!-- MANAGE CARS -->
+    <div class="admin-panel" id="panel-cars">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+        <h2 style="font-size:22px;color:var(--navy)">Manage Vehicles</h2>
+        <span style="font-size:13px;color:var(--text2)">Tap a car to edit prices, description, or update images.</span>
+      </div>
+      <div class="admin-cars-grid" id="admin-cars-grid"></div>
+    </div>
+
+    <!-- BOOKINGS -->
+    <div class="admin-panel" id="panel-bookings">
+      <div class="bookings-header">
+        <h3>All Bookings</h3>
+        <button class="btn-clear-bookings" onclick="clearBookings()">Clear All</button>
+      </div>
+      <div class="bookings-table-wrap" id="bookings-table"></div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="admin-panel" id="panel-settings">
+      <div class="settings-card">
+        <h3>💱 Exchange Rates (per 1 GHS)</h3>
+        <div class="rate-grid">
+          <div class="rate-field">
+            <label>🇺🇸 USD</label>
+            <input type="number" id="rate-usd" step="0.001" min="0">
+          </div>
+          <div class="rate-field">
+            <label>🇬🇧 GBP</label>
+            <input type="number" id="rate-gbp" step="0.001" min="0">
+          </div>
+          <div class="rate-field">
+            <label>🇪🇺 EUR</label>
+            <input type="number" id="rate-eur" step="0.001" min="0">
+          </div>
+          <div class="rate-field">
+            <label>🇳🇬 NGN</label>
+            <input type="number" id="rate-ngn" step="0.1" min="0">
+          </div>
+        </div>
+        <button class="btn-save-rates" onclick="saveRates()">Save Rates</button>
+        <span class="save-success" id="rate-saved">✓ Saved!</span>
+      </div>
+
+      <div class="settings-card">
+        <h3>🔒 Change Admin Password</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end">
+          <div class="edit-field" style="margin:0">
+            <label>New Password</label>
+            <input type="password" id="new-pw" placeholder="New password">
+          </div>
+          <div class="edit-field" style="margin:0">
+            <label>Confirm Password</label>
+            <input type="password" id="confirm-pw" placeholder="Confirm">
+          </div>
+          <button class="btn-save-rates" onclick="changePw()">Save</button>
+        </div>
+        <div id="pw-msg" style="font-size:13px;margin-top:10px;display:none"></div>
+      </div>
+
+      <div class="settings-card">
+        <h3>📞 Contact Details (displayed on site)</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="edit-field" style="margin:0">
+            <label>Phone Number</label>
+            <input type="tel" id="set-phone" placeholder="+233 XX XXX XXXX">
+          </div>
+          <div class="edit-field" style="margin:0">
+            <label>Email Address</label>
+            <input type="email" id="set-email" placeholder="info@ghrentals.com">
+          </div>
+        </div>
+        <button class="btn-save-rates" style="margin-top:14px" onclick="saveContact()">Save Contact Info</button>
+        <span class="save-success" id="contact-saved">✓ Saved!</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- EDIT CAR MODAL -->
+<div class="edit-overlay" id="edit-overlay" onclick="if(event.target===this)closeEdit()">
+  <div class="edit-box">
+    <h3 id="edit-car-title">Edit Vehicle</h3>
+
+    <div class="edit-field">
+      <label>Self-Drive Price (GHS/day)</label>
+      <input type="number" id="edit-self-price" min="0" step="50">
+    </div>
+    <div class="edit-field">
+      <label>Chauffeured Price (GHS/day)</label>
+      <input type="number" id="edit-chauffeur-price" min="0" step="50">
+    </div>
+    <div class="edit-field">
+      <label>Description</label>
+      <textarea id="edit-desc" rows="4"></textarea>
+    </div>
+    <div class="edit-field">
+      <label>Badge Text</label>
+      <input type="text" id="edit-badge" placeholder="e.g. Most Popular">
+    </div>
+
+    <div class="edit-field">
+      <label>Update Car Photo</label>
+      <div class="img-upload-area" onclick="document.getElementById('img-file-input').click()">
+        <div>📷 Click to upload a new photo</div>
+        <div style="font-size:12px;color:var(--text3);margin-top:4px">JPG, PNG — max 5MB</div>
+        <input type="file" id="img-file-input" accept="image/*" onchange="previewImage(event)">
+        <img id="img-preview" class="img-preview" style="display:none">
+      </div>
+    </div>
+
+    <div class="edit-actions">
+      <button class="btn-cancel-edit" onclick="closeEdit()">Cancel</button>
+      <button class="btn-save" onclick="saveCar()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ─── FLEET DATA (mirrored from app.js) ─── */
+const FLEET = [
+  { id:'highlander', name:'Toyota Highlander',  prices:{self:1200,chauffeur:1500}, emoji:'🚙', badge:'Most Popular', description:'The Toyota Highlander is the ultimate choice for family travel and group excursions across Ghana.' },
+  { id:'tucson',     name:'Hyundai Tucson',      prices:{self:900, chauffeur:1100}, emoji:'🚙', badge:'New Arrival',  description:'Experience the perfect blend of style and technology with the 2023 Hyundai Tucson.' },
+  { id:'crv',        name:'Honda CR-V',           prices:{self:950, chauffeur:1150}, emoji:'🚙', badge:'Best Value',   description:'The Honda CR-V is one of the world\'s best-selling SUVs for good reason.' },
+  { id:'elantra',    name:'Hyundai Elantra',      prices:{self:800, chauffeur:1000}, emoji:'🚗', badge:'Executive',    description:'The Hyundai Elantra brings executive sedan sophistication to your Ghana travels.' },
+  { id:'santafe',    name:'Hyundai Santa Fe',     prices:{self:1100,chauffeur:1350}, emoji:'🚙', badge:'Premium SUV',  description:'The Hyundai Santa Fe is the epitome of premium family SUVs.' },
+  { id:'escape',     name:'Ford Escape',          prices:{self:850, chauffeur:1050}, emoji:'🚙', badge:'Sporty Pick',  description:'The Ford Escape combines sporty styling with practical versatility.' },
+];
+
+/* ─── AUTH ─── */
+const DEFAULT_PW = 'GhRentals@2024';
+
+function getAdminPw() {
+  return localStorage.getItem('ghrentals_admin_pw') || DEFAULT_PW;
+}
+
+function doLogin() {
+  const pw = document.getElementById('login-pw').value;
+  if (pw === getAdminPw()) {
+    sessionStorage.setItem('gh_admin', '1');
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('admin-screen').style.display = 'block';
+    initAdmin();
+  } else {
+    document.getElementById('login-error').style.display = 'block';
+    document.getElementById('login-pw').value = '';
+  }
+}
+
+function doLogout() {
+  sessionStorage.removeItem('gh_admin');
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('admin-screen').style.display = 'none';
+  document.getElementById('login-pw').value = '';
+  document.getElementById('login-error').style.display = 'none';
+}
+
+/* Auto-login if session active */
+window.addEventListener('DOMContentLoaded', () => {
+  if (sessionStorage.getItem('gh_admin')) {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('admin-screen').style.display = 'block';
+    initAdmin();
+  }
+});
+
+/* ─── INIT ─── */
+function initAdmin() {
+  renderDashboard();
+  renderAdminCars();
+  renderBookingsTable('bookings-table', false);
+  loadSettings();
+}
+
+/* ─── PANEL SWITCH ─── */
+function switchPanel(id) {
+  document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+/* ─── BOOKINGS ─── */
+function getBookings() {
+  try { return JSON.parse(localStorage.getItem('ghrentals_bookings') || '[]'); } catch(e) { return []; }
+}
+
+function getTotalRevenue() {
+  return getBookings().filter(b => b.status !== 'cancelled').reduce((s, b) => s + (b.total || 0), 0);
+}
+
+function renderDashboard() {
+  const bookings = getBookings();
+  const confirmed = bookings.filter(b => b.status !== 'cancelled');
+  document.getElementById('dash-stats').innerHTML = `
+    <div class="stat-card"><div class="label">Total Bookings</div><div class="value">${bookings.length}</div><div class="sub">All time</div></div>
+    <div class="stat-card"><div class="label">Confirmed</div><div class="value">${confirmed.length}</div><div class="sub">Active bookings</div></div>
+    <div class="stat-card"><div class="label">Total Revenue</div><div class="value">₵${getTotalRevenue().toLocaleString()}</div><div class="sub">Ghana Cedis</div></div>
+    <div class="stat-card"><div class="label">Vehicles</div><div class="value">${FLEET.length}</div><div class="sub">In fleet</div></div>
+  `;
+  renderBookingsTable('recent-bookings-table', true);
+}
+
+function renderBookingsTable(containerId, limit) {
+  let bookings = getBookings().reverse();
+  if (limit) bookings = bookings.slice(0, 5);
+  const container = document.getElementById(containerId);
+  if (!bookings.length) {
+    container.innerHTML = '<p style="padding:24px;text-align:center;color:#94A3B8;font-size:14px">No bookings yet.</p>';
+    return;
+  }
+  container.innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th><th>Customer</th><th>Vehicle</th><th>Dates</th><th>Type</th><th>Total</th><th>Status</th><th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${bookings.map(b => `
+          <tr>
+            <td style="font-family:monospace;font-size:11px">${b.id || '-'}</td>
+            <td><strong>${b.name || '-'}</strong><br><span style="font-size:11px;color:#94A3B8">${b.phone || ''}</span></td>
+            <td>${b.carName || b.carId || '-'}</td>
+            <td style="font-size:12px">${b.pickup || '-'} → ${b.returnDate || '-'}<br><span style="color:#94A3B8">${b.days || 0} day${b.days !== 1 ? 's' : ''}</span></td>
+            <td>${b.type === 'chauffeur' ? '🎩 Chauffeured' : '🔑 Self-Drive'}</td>
+            <td><strong>₵${(b.total || 0).toLocaleString()}</strong></td>
+            <td><span class="status-badge status-${b.status || 'confirmed'}">${b.status || 'confirmed'}</span></td>
+            <td>
+              <button onclick="cancelBooking('${b.id}')" style="font-size:11px;padding:4px 10px;background:#FEE2E2;border:1px solid #EF4444;color:#DC2626;border-radius:6px;cursor:pointer;font-weight:700">Cancel</button>
+            </td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function cancelBooking(id) {
+  if (!confirm('Cancel this booking?')) return;
+  try {
+    const bookings = getBookings();
+    const b = bookings.find(x => x.id === id);
+    if (b) { b.status = 'cancelled'; localStorage.setItem('ghrentals_bookings', JSON.stringify(bookings)); }
+    initAdmin();
+  } catch(e) {}
+}
+
+function clearBookings() {
+  if (!confirm('Delete ALL bookings? This cannot be undone.')) return;
+  localStorage.removeItem('ghrentals_bookings');
+  initAdmin();
+}
+
+/* ─── CARS ─── */
+function getAdminCars() {
+  try { return JSON.parse(localStorage.getItem('ghrentals_cars') || '{}'); } catch(e) { return {}; }
+}
+
+function renderAdminCars() {
+  const adminData = getAdminCars();
+  const grid = document.getElementById('admin-cars-grid');
+  grid.innerHTML = FLEET.map(car => {
+    const d = adminData[car.id] || {};
+    const imgSrc = d.image || ('images/' + car.id + '.jpg');
+    const selfPrice = d.prices?.self || car.prices.self;
+    const chauffeurPrice = d.prices?.chauffeur || car.prices.chauffeur;
+    return `
+      <div class="admin-car-card">
+        <img src="${imgSrc}" class="admin-car-img" alt="${car.name}"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="admin-car-img-placeholder" style="display:none">${car.emoji}</div>
+        <div class="admin-car-body">
+          <div class="admin-car-name">${car.name}</div>
+          <div class="admin-car-price">Self-Drive: ₵${selfPrice}/day | Chauffeur: ₵${chauffeurPrice}/day</div>
+          <div class="admin-car-actions">
+            <button class="btn-edit" onclick="openEdit('${car.id}')">✏️ Edit</button>
+            <button class="btn-upload-img" onclick="openEdit('${car.id}', true)">📷 Photo</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* ─── EDIT CAR ─── */
+let editCarId = null;
+
+function openEdit(id, focusImg) {
+  editCarId = id;
+  const car = FLEET.find(c => c.id === id);
+  if (!car) return;
+  const adminData = getAdminCars();
+  const d = adminData[id] || {};
+
+  document.getElementById('edit-car-title').textContent = 'Edit — ' + car.name;
+  document.getElementById('edit-self-price').value = d.prices?.self || car.prices.self;
+  document.getElementById('edit-chauffeur-price').value = d.prices?.chauffeur || car.prices.chauffeur;
+  document.getElementById('edit-desc').value = d.description || car.description || '';
+  document.getElementById('edit-badge').value = d.badge || car.badge || '';
+  document.getElementById('img-preview').style.display = 'none';
+  document.getElementById('img-file-input').value = '';
+
+  document.getElementById('edit-overlay').classList.add('open');
+  if (focusImg) setTimeout(() => document.querySelector('.img-upload-area').click(), 200);
+}
+
+function closeEdit() {
+  document.getElementById('edit-overlay').classList.remove('open');
+  editCarId = null;
+}
+
+function previewImage(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) { alert('Image too large. Max 5MB.'); return; }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = document.getElementById('img-preview');
+    img.src = ev.target.result;
+    img.style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+}
+
+function saveCar() {
+  if (!editCarId) return;
+  const adminData = getAdminCars();
+  if (!adminData[editCarId]) adminData[editCarId] = {};
+  const d = adminData[editCarId];
+
+  d.prices = {
+    self: parseFloat(document.getElementById('edit-self-price').value) || 0,
+    chauffeur: parseFloat(document.getElementById('edit-chauffeur-price').value) || 0,
+  };
+  d.description = document.getElementById('edit-desc').value;
+  d.badge = document.getElementById('edit-badge').value;
+
+  // Save image as base64 if uploaded
+  const imgEl = document.getElementById('img-preview');
+  if (imgEl.style.display !== 'none' && imgEl.src && imgEl.src.startsWith('data:')) {
+    d.image = imgEl.src;
+  }
+
+  localStorage.setItem('ghrentals_cars', JSON.stringify(adminData));
+  closeEdit();
+  renderAdminCars();
+  alert('Changes saved! Refresh the main site to see updates.');
+}
+
+/* ─── SETTINGS ─── */
+function loadSettings() {
+  const rates = JSON.parse(localStorage.getItem('ghrentals_rates') || '{}');
+  document.getElementById('rate-usd').value = rates.USD || 0.065;
+  document.getElementById('rate-gbp').value = rates.GBP || 0.052;
+  document.getElementById('rate-eur').value = rates.EUR || 0.060;
+  document.getElementById('rate-ngn').value = rates.NGN || 100;
+}
+
+function saveRates() {
+  const rates = {
+    USD: parseFloat(document.getElementById('rate-usd').value),
+    GBP: parseFloat(document.getElementById('rate-gbp').value),
+    EUR: parseFloat(document.getElementById('rate-eur').value),
+    NGN: parseFloat(document.getElementById('rate-ngn').value),
+  };
+  localStorage.setItem('ghrentals_rates', JSON.stringify(rates));
+  const saved = document.getElementById('rate-saved');
+  saved.style.display = 'inline';
+  setTimeout(() => saved.style.display = 'none', 2000);
+}
+
+function changePw() {
+  const np = document.getElementById('new-pw').value;
+  const cp = document.getElementById('confirm-pw').value;
+  const msg = document.getElementById('pw-msg');
+  if (!np) { msg.style.display='block'; msg.style.color='var(--red)'; msg.textContent='Enter a new password.'; return; }
+  if (np !== cp) { msg.style.display='block'; msg.style.color='var(--red)'; msg.textContent='Passwords do not match.'; return; }
+  if (np.length < 6) { msg.style.display='block'; msg.style.color='var(--red)'; msg.textContent='Password must be at least 6 characters.'; return; }
+  localStorage.setItem('ghrentals_admin_pw', np);
+  msg.style.display='block'; msg.style.color='var(--green)'; msg.textContent='✓ Password changed successfully.';
+  document.getElementById('new-pw').value = '';
+  document.getElementById('confirm-pw').value = '';
+}
+
+function saveContact() {
+  const contact = {
+    phone: document.getElementById('set-phone').value,
+    email: document.getElementById('set-email').value,
+  };
+  localStorage.setItem('ghrentals_contact', JSON.stringify(contact));
+  const saved = document.getElementById('contact-saved');
+  saved.style.display = 'inline';
+  setTimeout(() => saved.style.display = 'none', 2000);
+}
+</script>
+</body>
+</html>
